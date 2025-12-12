@@ -1,0 +1,60 @@
+#include <Application.h>
+#include <bobcat_ui/all.h>
+#include <bobcat_ui/bobcat_ui.h>
+#include <vector>
+
+using namespace std;
+using namespace bobcat;
+
+Application::Application() {
+    // Initialize your app here
+    window = new Window(100, 100, 400, 400, "Programming Project");
+    menu = new Menu();
+    vector<Button *> letterkeys;
+    gameItem = new MenuItem("Game/4-letters");
+    exitItem = new MenuItem("Exit");
+    menu->addItem(gameItem);
+    menu->addItem(exitItem);
+    window->show();
+    gameWindow = new Window(150, 150, 400, 400);
+    gameWindow->hide();
+    ON_CLICK(gameItem, Application::ApplicationHandleClick);
+    ON_CLICK(exitItem, Application::ExitHandleClick);
+}
+void Application::ApplicationHandleClick(Widget *sender) {
+    gameWindow->show();
+    createKeyboard();
+}
+
+void Application::ExitHandleClick(Widget *sender) { std::exit(0); }
+// Define other functions here
+void Application::createKeyboard() {
+    string letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    int x = 10, y = 100;
+
+    for (char c : letters) {
+        Button *key = new Button(x, y, 30, 30, string(1, c));
+        ON_CLICK(key,Application::HandleLetterClick)
+
+        letterkeys.push_back(key);
+        key->show();
+        x += 35;
+        if ((x > 10 + 35 * 9)) {
+            x = 10;
+            y += 40;
+        }
+    }
+    
+}
+
+void Application::HandleLetterClick(bobcat::Widget *sender) {
+    // Button inherits from Fl_Widget so cast it
+    Button *btn = dynamic_cast<Button *>(sender);
+    if (!btn)
+        return;
+
+    std::string label = btn->label(); // FLTK buttons use label()
+    // char letter = label[0];
+
+    // processGuess(letter);
+}

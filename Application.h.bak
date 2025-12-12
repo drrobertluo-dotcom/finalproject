@@ -1,0 +1,32 @@
+#ifndef APPLICATION_H
+#define APPLICATION_H
+
+#include <vector>
+#include <bobcat_ui/all.h>
+#include <bobcat_ui/menu.h>
+#include <bobcat_ui/button.h>
+
+class Application : public bobcat::Application_ {
+    // Declare your app components here
+    bobcat::Window *window;
+    bobcat::Window *gameWindow;
+    bobcat::Menu *menu;
+    bobcat::MenuItem *gameItem;
+    bobcat::MenuItem *exitItem;
+
+    // Also declare functions here (signature only)
+    void ApplicationHandleClick(bobcat::Widget *);
+    void ExitHandleClick(bobcat::Widget *);
+    void createKeyboard(void);
+    void HandleLetterClick(bobcat::Widget* sender);
+
+public:
+    Application();
+
+    friend struct ::AppTest;
+
+private:
+    std::vector<bobcat::Button *> letterkeys;
+};
+
+#endif
